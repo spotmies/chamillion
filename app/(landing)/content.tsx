@@ -129,8 +129,8 @@ export function LandingContent() {
               {"How it works"}
             </a>
             {"\n      "}
-            <a href={"#why"}>
-              {"Why switch"}
+            <a href={"#products"}>
+              {"Products"}
             </a>
             {"\n      "}
             <a href={"#features"}>
@@ -157,11 +157,11 @@ export function LandingContent() {
               {"Book a demo"}
             </a>
             {"\n      "}
-            <a className={"btn ghost"} href={"https://sendon.si/login"}>
+            <a className={"btn ghost"} href={"https://app.chamillion.si/login"}>
               {"Sign in"}
             </a>
             {"\n      "}
-            <a className={"btn dark"} href={"https://sendon.si/signup"}>
+            <a className={"btn dark"} href={"https://app.chamillion.si/signup"}>
               {"Get started"}
             </a>
             {"\n      "}
@@ -182,8 +182,8 @@ export function LandingContent() {
           <a href={"#how"}>
             {"How it works"}
           </a>
-          <a href={"#why"}>
-            {"Why switch"}
+          <a href={"#products"}>
+            {"Products"}
           </a>
           <a href={"#features"}>
             {"Features"}
@@ -200,7 +200,7 @@ export function LandingContent() {
           <a href={"https://calendly.com/connect-sendon"} target={"_blank"} rel={"noopener"}>
             {"Book a demo"}
           </a>
-          <a href={"https://sendon.si/login"}>
+          <a href={"https://app.chamillion.si/login"}>
             {"Sign in"}
           </a>
           {"\n  "}
@@ -256,7 +256,7 @@ export function LandingContent() {
             {"\n      "}
             <div className={"hero-cta rise d3"}>
               {"\n        "}
-              <a className={"btn-go"} href={"https://sendon.si/signup"}>
+              <a className={"btn-go"} href={"https://app.chamillion.si/signup"}>
                 <span className={"go-label"}>
                   {"Get started"}
                 </span>
@@ -1164,6 +1164,100 @@ export function LandingContent() {
           </section>
           {"\n\n    "}
           {"\n    "}
+          <section id={"products"}>
+            <div className={"feat-layout"}>
+              <div className={"sec-head feat-head"}>
+                <span className={"mono"}>
+                  {"Products"}
+                </span>
+                <h2>
+                  {"One lead. Every channel."}
+                </h2>
+                <p>
+                  {"Use any tool on its own, or run them together so a reply on one channel stops the next message on another."}
+                </p>
+                <a className={"feat-link"} href={"https://app.chamillion.si/signup"}>
+                  {"Get started"}
+                  <svg width={"14"} height={"14"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"2.2"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
+                    <path d={"M5 12h14M13 6l6 6-6 6"} />
+                  </svg>
+                </a>
+              </div>
+              <div className={"feat-list"}>
+                <div className={"feat la-host"}>
+                  <h3>
+                    <span className={"ic"} data-icon={"search"} data-icon-size={"17"} />
+                    {"Leads"}
+                  </h3>
+                  <p>
+                    {"Find every business of a type in an area, read their websites, and keep the best fits in a list."}
+                  </p>
+                  <p className={"instead"}>
+                    <s>
+                      {"Copying from maps into a sheet"}
+                    </s>
+                  </p>
+                </div>
+                <div className={"feat la-host"}>
+                  <h3>
+                    <span className={"ic"} data-icon={"mail"} data-icon-size={"17"} />
+                    {"Email"}
+                  </h3>
+                  <p>
+                    {"Cold and warm campaigns from your own inboxes or your own domain, with warm-up and unsubscribe handled."}
+                  </p>
+                  <p className={"instead"}>
+                    <s>
+                      {"A separate email sender"}
+                    </s>
+                  </p>
+                </div>
+                <div className={"feat la-host"}>
+                  <h3>
+                    <span className={"ic"} data-icon={"message-circle"} data-icon-size={"17"} />
+                    {"WhatsApp"}
+                  </h3>
+                  <p>
+                    {"Templates, broadcasts and a shared inbox on the official WhatsApp API."}
+                  </p>
+                  <p className={"instead"}>
+                    <s>
+                      {"A separate WhatsApp tool"}
+                    </s>
+                  </p>
+                </div>
+                <div className={"feat la-host"}>
+                  <h3>
+                    <span className={"ic"} data-icon={"phone"} data-icon-size={"17"} />
+                    {"AI calls"}
+                  </h3>
+                  <p>
+                    {"Calls in Indian languages that follow up and report back. Coming soon."}
+                  </p>
+                  <p className={"instead"}>
+                    <s>
+                      {"Calling every lead by hand"}
+                    </s>
+                  </p>
+                </div>
+                <div className={"feat la-host"}>
+                  <h3>
+                    <span className={"ic"} data-icon={"zap"} data-icon-size={"17"} />
+                    {"Workflows"}
+                  </h3>
+                  <p>
+                    {"If they reply, stop. If not, try the next channel. Set the rules once."}
+                  </p>
+                  <p className={"instead"}>
+                    <s>
+                      {"Remembering who to chase"}
+                    </s>
+                  </p>
+                </div>
+              </div>
+            </div>
+          </section>
+          {"\n\n    "}
           <section id={"why"}>
             {"\n      "}
             <div className={"sec-head center"}>
@@ -1334,7 +1428,7 @@ export function LandingContent() {
                   {"The small jobs around every campaign, taken care of. Each one replaces something your team does by hand today."}
                 </p>
                 {"\n          "}
-                <a className={"feat-link"} href={"https://sendon.si/signup"}>
+                <a className={"feat-link"} href={"https://app.chamillion.si/signup"}>
                   {"Try it free"}
                   <svg width={"14"} height={"14"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"2.2"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
                     <path d={"M5 12h14M13 6l6 6-6 6"} />
@@ -2101,7 +2195,7 @@ export function LandingContent() {
                     {"For your first campaigns on one number."}
                   </p>
                   {"\n            "}
-                  <a className={"btn dark lg plan-cta"} href={"https://sendon.si/signup"}>
+                  <a className={"btn dark lg plan-cta"} href={"https://app.chamillion.si/signup"}>
                     {"Get started"}
                   </a>
                   {"\n            "}
@@ -2179,7 +2273,7 @@ export function LandingContent() {
                     {"For teams sending every week."}
                   </p>
                   {"\n            "}
-                  <a className={"btn dark lg plan-cta"} href={"https://sendon.si/signup"}>
+                  <a className={"btn dark lg plan-cta"} href={"https://app.chamillion.si/signup"}>
                     {"Get started"}
                   </a>
                   {"\n            "}
@@ -2253,7 +2347,7 @@ export function LandingContent() {
                     {"For high volume across many numbers."}
                   </p>
                   {"\n            "}
-                  <a className={"btn dark lg plan-cta"} href={"https://sendon.si/signup"}>
+                  <a className={"btn dark lg plan-cta"} href={"https://app.chamillion.si/signup"}>
                     {"Get started"}
                   </a>
                   {"\n            "}
@@ -3053,7 +3147,7 @@ export function LandingContent() {
             </p>
             {"\n      "}
             <div className={"hero-cta"}>
-              <a className={"btn-go"} href={"https://sendon.si/signup"}>
+              <a className={"btn-go"} href={"https://app.chamillion.si/signup"}>
                 <span className={"go-label"}>
                   {"Get started"}
                 </span>
@@ -3177,12 +3271,12 @@ export function LandingContent() {
             {"\n      "}
             <ul>
               <li>
-                <a href={"https://sendon.si/signup"}>
+                <a href={"https://app.chamillion.si/signup"}>
                   {"Create an account"}
                 </a>
               </li>
               <li>
-                <a href={"https://sendon.si/login"}>
+                <a href={"https://app.chamillion.si/login"}>
                   {"Sign in"}
                 </a>
               </li>

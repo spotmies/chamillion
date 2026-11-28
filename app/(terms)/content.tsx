@@ -43,10 +43,10 @@ export function TermsContent() {
             <a href={"/privacy"}>
               {"Privacy"}
             </a>
-            <a href={"https://sendon.si/login"}>
+            <a href={"https://app.chamillion.si/login"}>
               {"Sign in"}
             </a>
-            <a className={"lg-go"} href={"https://sendon.si/signup"}>
+            <a className={"lg-go"} href={"https://app.chamillion.si/signup"}>
               {"Get started"}
             </a>
           </nav>

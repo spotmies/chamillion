@@ -6,7 +6,7 @@ server of its own.
 - `/` the landing page (`app/(landing)`)
 - `/terms` and `/privacy` (`app/(terms)`, `app/(privacy)`)
 
-Sign in and Get started open the app at https://sendon.si. The contact form opens the message in WhatsApp, ready to send.
+Sign in and Get started open the app at https://app.chamillion.si. The contact form opens the message in WhatsApp, ready to send.
 
 ## Run it
 
