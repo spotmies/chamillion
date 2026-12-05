@@ -1,0 +1,25 @@
+/* "See it in a minute": the product film in a soft framed card, with one play button over the poster. */
+#film .sec-head { margin-bottom: 40px; }
+.pv-frame { position: relative; margin: 0 auto; max-width: 1040px; border-radius: 22px; overflow: hidden; background: #f4f2f7;
+  box-shadow: 0 0 0 1px var(--line), var(--shadow); }
+.pv-video { display: block; width: 100%; height: auto; background: #f4f2f7; }
+.pv-tall { display: none; }
+@media (max-width: 640px) {
+  .pv-frame { max-width: 380px; border-radius: 20px; }
+  .pv-wide { display: none; }
+  .pv-tall { display: block; }
+}
+
+.pv-play { position: absolute; inset: 0; display: grid; place-items: center; align-content: center; gap: 14px; width: 100%;
+  border: 0; padding: 0; cursor: pointer; color: var(--ink); background: linear-gradient(180deg, rgba(255, 255, 255, 0) 40%, rgba(255, 255, 255, 0.35)); }
+.pv-play-ic { display: grid; place-items: center; width: 72px; height: 72px; border-radius: 50%; color: #fff; padding-left: 4px;
+  background: linear-gradient(135deg, #8b5cf6, #ec4899); box-shadow: 0 12px 32px -8px rgba(139, 92, 246, 0.6), 0 0 0 8px rgba(255, 255, 255, 0.55);
+  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.35s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.pv-play-txt { padding: 7px 14px; border-radius: 999px; background: rgba(255, 255, 255, 0.92); box-shadow: 0 0 0 1px var(--line);
+  font: 600 14px var(--body); }
+.pv-play-txt small { margin-left: 6px; font: 500 12px var(--mono); color: var(--muted); }
+.pv-play:hover .pv-play-ic, .pv-play:focus-visible .pv-play-ic { transform: scale(1.07);
+  box-shadow: 0 16px 40px -8px rgba(236, 72, 153, 0.55), 0 0 0 10px rgba(255, 255, 255, 0.65); }
+.pv-play:focus-visible { outline: none; }
+.pv-play:focus-visible .pv-play-txt { box-shadow: 0 0 0 2px var(--ink); }
+@media (prefers-reduced-motion: reduce) { .pv-play-ic { transition: none; } }

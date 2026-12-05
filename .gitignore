@@ -4,3 +4,8 @@ out/
 *.tsbuildinfo
 .env*
 .DS_Store
+
+# Working media (video references, music, voiceovers) lives in ~/Desktop/chamillion-video, not here.
+/*.mp3
+/*.mp4
+/*.wav

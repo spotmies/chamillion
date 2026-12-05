@@ -1,0 +1,52 @@
+/* Multi-channel touches in the Why, Getting started and Trust sections: channel icons, connected-channel rows and the
+   channel flow diagram (WhatsApp, email and calls). */
+
+/* Why switch: the three channel icons after the "Sending" win */
+.cmp-chs svg { width: 15px; height: auto; }
+.cmp-chs { display: inline-flex; align-items: center; gap: 6px; margin-left: 10px; vertical-align: -3px; }
+
+/* Getting started */
+.go3-bi { flex: none; width: 32px; height: 32px; border-radius: 10px; display: grid; place-items: center; background: #fff; box-shadow: 0 0 0 1px var(--line); }
+.go3-bi.sm { width: 26px; height: 26px; border-radius: 8px; }
+.go3-bt { min-width: 0; flex: 1; display: block; line-height: 1.3; }
+.go3-bt b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12.5px; }
+.go3-bt small { display: block; font-size: 11px; color: var(--muted); }
+.go3-conn { max-width: 300px; }
+.go3-conn > div { padding: 7px 0; }
+.go3-conn > div + div, .go3-list > div + div { border-top: 1px solid var(--line); }
+.go3-list .hp { margin-left: auto; }
+.go3-chs { display: inline-flex; align-items: center; gap: 5px; margin-left: auto; margin-right: 8px; }
+
+/* Trust: the sheet reaches each channel by its own official path */
+.tf { margin-top: 52px; display: grid; grid-template-columns: minmax(0, .95fr) 52px minmax(0, 1.35fr); align-items: center; padding: 20px; border: 1px solid rgba(255, 255, 255, .1); border-radius: 22px; background: rgba(255, 255, 255, .03); text-align: left; }
+.tf-src { display: grid; gap: 0; justify-items: stretch; }
+.tf-node, .tf-lane { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 14px; background: rgba(255, 255, 255, .06); border: 1px solid rgba(255, 255, 255, .09); }
+.tf-node.hub { background: rgba(138, 108, 240, .14); border-color: rgba(138, 108, 240, .4); }
+.tf-ic { flex: none; width: 36px; height: 36px; border-radius: 11px; display: grid; place-items: center; background: rgba(255, 255, 255, .1); color: #e6e9ec; }
+.tf-lane .tf-ic { background: #fff; }
+.tf-t { min-width: 0; display: grid; line-height: 1.35; }
+.tf-t b { font-size: 14px; color: #f1f3f5; }
+.tf-t small { font-size: 12px; color: #9aa3ab; }
+.tf-res { margin-left: auto; flex: none; height: 24px; padding: 0 10px; display: inline-flex; align-items: center; border-radius: 99px; background: rgba(60, 200, 130, .16); color: #8fe3b4; font-size: 11.5px; font-weight: 600; white-space: nowrap; }
+.tf-arrow { position: relative; display: block; width: 2px; height: 26px; margin: 0 auto; background: rgba(255, 255, 255, .16); overflow: hidden; }
+.tf-arrow::after { content: ""; position: absolute; left: 0; right: 0; height: 10px; background: linear-gradient(180deg, transparent, #8a6cf0, transparent); animation: tf-down 2.4s ease-in-out infinite; }
+@keyframes tf-down { from { top: -10px; } to { top: 100%; } }
+.tf-lanes { display: grid; gap: 10px; }
+
+/* the branch from Chamillion out to the three lanes */
+.tf-br { position: relative; align-self: stretch; }
+.tf-br::before { content: ""; position: absolute; left: 0; top: 50%; width: 50%; height: 2px; background: rgba(255, 255, 255, .16); }
+.tf-br::after { content: ""; position: absolute; left: 50%; top: 16.6%; bottom: 16.6%; width: 2px; background: rgba(255, 255, 255, .16); }
+.tf-br i { position: absolute; left: 50%; right: 0; height: 2px; background: rgba(255, 255, 255, .16); overflow: hidden; }
+.tf-br i:nth-child(1) { top: calc(16.6% - 1px); } .tf-br i:nth-child(2) { top: calc(50% - 1px); } .tf-br i:nth-child(3) { top: calc(83.3% - 1px); }
+.tf-br i::after { content: ""; position: absolute; top: 0; bottom: 0; width: 14px; background: linear-gradient(90deg, transparent, #8a6cf0, transparent); animation: tf-right 2.4s ease-in-out infinite; }
+.tf-br i:nth-child(2)::after { animation-delay: .25s; } .tf-br i:nth-child(3)::after { animation-delay: .5s; }
+@keyframes tf-right { from { left: -14px; } to { left: 100%; } }
+
+@media (max-width: 860px) {
+  .tf { grid-template-columns: 1fr; gap: 14px; padding: 14px; }
+  .tf-br { display: none; }
+  .tf-arrow { height: 18px; }
+  .tf-res { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .tf-arrow::after, .tf-br i::after { animation: none; } }
