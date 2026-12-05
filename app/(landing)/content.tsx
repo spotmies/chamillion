@@ -2722,7 +2722,7 @@ export function LandingContent() {
             <span id={"hwfYear"}>
               {"2026"}
             </span>
-            {" · Made by Spotmies | Velmond Labs Private Limited"}
+            {" · Made by Spotmies"}
           </span>
           {"\n    "}
           <button type={"button"} className={"hwf-up"} id={"hwfUp"}>

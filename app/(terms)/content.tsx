@@ -472,7 +472,7 @@ export function TermsContent() {
           </svg>
           </a>
         <span>
-          {"© 2026 · Made by Spotmies | Velmond Labs Private Limited"}
+          {"© 2026 · Made by Spotmies"}
         </span>
         <a href={"/terms"}>
           {"Terms of\n      Service"}
