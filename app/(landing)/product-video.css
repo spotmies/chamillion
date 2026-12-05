@@ -1,25 +1,71 @@
-/* "See it in a minute": the product film in a soft framed card, with one play button over the poster. */
-#film .sec-head { margin-bottom: 40px; }
-.pv-frame { position: relative; margin: 0 auto; max-width: 1040px; border-radius: 22px; overflow: hidden; background: #f4f2f7;
-  box-shadow: 0 0 0 1px var(--line), var(--shadow); }
-.pv-video { display: block; width: 100%; height: auto; background: #f4f2f7; }
-.pv-tall { display: none; }
-@media (max-width: 640px) {
-  .pv-frame { max-width: 380px; border-radius: 20px; }
-  .pv-wide { display: none; }
-  .pv-tall { display: block; }
-}
+/* "See it in a minute": the product film in a soft framed card, an ambient glow taken from the film's own frames, and
+   our own controls. */
+#film { overflow-x: clip; } /* the glow spills past the card; never past the page */
+#film .sec-head { margin-bottom: 48px; }
 
+.pv { position: relative; margin: 0 auto; max-width: 1040px; isolation: isolate; }
+@media (max-width: 640px) { .pv { max-width: 380px; } }
+
+/* Ambient glow: a tiny canvas (48 px wide) of the current frame, enlarged and blurred behind the card. */
+.pv-glow { position: absolute; z-index: -1; inset: -7% -5%; width: 110%; height: 114%; pointer-events: none;
+  filter: blur(60px) saturate(2.4) contrast(1.15); opacity: 0.95; transform: translateZ(0); }
+@media (max-width: 640px) { .pv-glow { inset: -5% -9%; width: 118%; height: 110%; filter: blur(40px) saturate(2.4) contrast(1.15); } }
+
+.pv-frame { position: relative; border-radius: 22px; overflow: hidden; background: #f4f2f7; outline: none;
+  box-shadow: 0 0 0 1px rgba(17, 20, 23, 0.06), 0 30px 70px -30px rgba(17, 20, 23, 0.35); }
+@media (max-width: 640px) { .pv-frame { border-radius: 20px; } }
+.pv-frame.is-full { border-radius: 0; display: grid; place-items: center; background: #0b0d10; }
+.pv-video { display: block; width: 100%; height: auto; background: #f4f2f7; cursor: pointer; }
+.pv-frame.is-full .pv-video { max-height: 100vh; object-fit: contain; background: #0b0d10; }
+.pv-tall { display: none; }
+@media (max-width: 640px) { .pv-wide { display: none; } .pv-tall { display: block; } }
+.pv-frame.is-idle, .pv-frame.is-idle .pv-video { cursor: none; }
+
+/* The big play button, before the first play */
 .pv-play { position: absolute; inset: 0; display: grid; place-items: center; align-content: center; gap: 14px; width: 100%;
   border: 0; padding: 0; cursor: pointer; color: var(--ink); background: linear-gradient(180deg, rgba(255, 255, 255, 0) 40%, rgba(255, 255, 255, 0.35)); }
-.pv-play-ic { display: grid; place-items: center; width: 72px; height: 72px; border-radius: 50%; color: #fff; padding-left: 4px;
+.pv-play-ic { display: grid; place-items: center; width: 72px; height: 72px; border-radius: 50%; color: #fff; padding-left: 3px;
   background: linear-gradient(135deg, #8b5cf6, #ec4899); box-shadow: 0 12px 32px -8px rgba(139, 92, 246, 0.6), 0 0 0 8px rgba(255, 255, 255, 0.55);
   transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.35s cubic-bezier(0.2, 0.8, 0.2, 1); }
-.pv-play-txt { padding: 7px 14px; border-radius: 999px; background: rgba(255, 255, 255, 0.92); box-shadow: 0 0 0 1px var(--line);
-  font: 600 14px var(--body); }
+.pv-play-ic svg { width: 24px; height: 24px; }
+.pv-play-txt { padding: 7px 14px; border-radius: 999px; background: rgba(255, 255, 255, 0.92); box-shadow: 0 0 0 1px var(--line); font: 600 14px var(--body); }
 .pv-play-txt small { margin-left: 6px; font: 500 12px var(--mono); color: var(--muted); }
-.pv-play:hover .pv-play-ic, .pv-play:focus-visible .pv-play-ic { transform: scale(1.07);
-  box-shadow: 0 16px 40px -8px rgba(236, 72, 153, 0.55), 0 0 0 10px rgba(255, 255, 255, 0.65); }
+.pv-play:hover .pv-play-ic, .pv-play:focus-visible .pv-play-ic { transform: scale(1.07); box-shadow: 0 16px 40px -8px rgba(236, 72, 153, 0.55), 0 0 0 10px rgba(255, 255, 255, 0.65); }
 .pv-play:focus-visible { outline: none; }
 .pv-play:focus-visible .pv-play-txt { box-shadow: 0 0 0 2px var(--ink); }
-@media (prefers-reduced-motion: reduce) { .pv-play-ic { transition: none; } }
+
+/* The control bar: one frosted row floating over the bottom of the film.
+   (play/pause) (mute) (current / total) [scrubber, takes the rest] (fullscreen) */
+.pv-bar { position: absolute; left: 14px; right: 14px; bottom: 14px; display: flex; align-items: center; gap: 2px; height: 46px; padding: 0 6px;
+  border-radius: 14px; color: #fff; background: rgba(17, 20, 23, 0.55);
+  backdrop-filter: blur(14px) saturate(1.4); -webkit-backdrop-filter: blur(14px) saturate(1.4);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08), 0 10px 30px -10px rgba(0, 0, 0, 0.45);
+  transition: opacity 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.pv-frame.is-idle .pv-bar { opacity: 0; transform: translateY(8px); pointer-events: none; }
+@media (max-width: 640px) { .pv-bar { left: 10px; right: 10px; bottom: 10px; height: 42px; padding: 0 4px; } }
+
+.pv-btn { flex: none; display: grid; place-items: center; width: 34px; height: 34px; border: 0; border-radius: 10px; padding: 0; cursor: pointer;
+  color: #fff; background: transparent; transition: background 0.2s, transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.pv-btn svg { display: block; }
+.pv-btn:hover { background: rgba(255, 255, 255, 0.12); }
+.pv-btn:active { transform: scale(0.92); }
+.pv-btn:focus-visible { outline: 2px solid rgba(255, 255, 255, 0.7); outline-offset: -2px; }
+
+.pv-time { flex: none; margin: 0 10px 0 6px; font: 500 12.5px/1 var(--mono); font-variant-numeric: tabular-nums; opacity: 0.9; white-space: nowrap; }
+@media (max-width: 640px) { .pv-time { margin: 0 8px 0 2px; font-size: 11.5px; } }
+
+.pv-track { position: relative; flex: 1; min-width: 0; height: 34px; margin-right: 8px; display: flex; align-items: center; cursor: pointer; touch-action: none; }
+.pv-track:focus, .pv-track:focus-visible { outline: none; }
+.pv-rail { position: relative; width: 100%; height: 4px; border-radius: 4px; background: rgba(255, 255, 255, 0.22); overflow: hidden;
+  transition: height 0.2s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.pv-track:hover .pv-rail, .pv-track:focus-visible .pv-rail { height: 6px; }
+.pv-track:focus-visible .pv-rail { box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.6); }
+.pv-buf, .pv-fill { position: absolute; inset: 0; transform-origin: 0 50%; transform: scaleX(0); }
+.pv-buf { background: rgba(255, 255, 255, 0.3); }
+.pv-fill { background: linear-gradient(90deg, #a78bfa, #f472b6); }
+.pv-tip { position: absolute; bottom: 34px; transform: translateX(-50%); padding: 3px 7px; border-radius: 7px; pointer-events: none;
+  background: rgba(17, 20, 23, 0.85); font: 500 11.5px var(--mono); white-space: nowrap; }
+
+@media (prefers-reduced-motion: reduce) {
+  .pv-play-ic, .pv-bar, .pv-rail, .pv-btn { transition: none; }
+}
