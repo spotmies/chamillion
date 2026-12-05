@@ -1,15 +1,19 @@
 /* "See it in a minute": the product film in a soft framed card, an ambient glow taken from the film's own frames, and
    our own controls. */
-#film { overflow-x: clip; } /* the glow spills past the card; never past the page */
+/* The glow spills well past the card and the section, with no box around it. Only the window's own edges cut it, so it
+   never adds a sideways scroll (clip, unlike hidden, leaves sticky and scrolling alone). */
+html, body { overflow-x: clip; }
 #film .sec-head { margin-bottom: 48px; }
 
 .pv { position: relative; margin: 0 auto; max-width: 1040px; isolation: isolate; }
 @media (max-width: 640px) { .pv { max-width: 380px; } }
 
-/* Ambient glow: a tiny canvas (48 px wide) of the current frame, enlarged and blurred behind the card. */
-.pv-glow { position: absolute; z-index: -1; inset: -7% -5%; width: 110%; height: 114%; pointer-events: none;
-  filter: blur(60px) saturate(2.4) contrast(1.15); opacity: 0.95; transform: translateZ(0); }
-@media (max-width: 640px) { .pv-glow { inset: -5% -9%; width: 118%; height: 110%; filter: blur(40px) saturate(2.4) contrast(1.15); } }
+/* Ambient glow: the canvas reaches past the player by --px / --py on each side (set by the component); the blur is done
+   inside the canvas and fades out before its edges. The CSS fallback (no canvas filters) blurs here and masks the edges. */
+.pv-glow { position: absolute; z-index: -1; pointer-events: none; left: calc(var(--px, 30%) * -1); top: calc(var(--py, 50%) * -1);
+  width: calc(100% + 2 * var(--px, 30%)); height: calc(100% + 2 * var(--py, 50%)); opacity: 1; }
+.pv-glow.pv-glow-css { filter: blur(60px) saturate(2.4);
+  -webkit-mask-image: radial-gradient(closest-side, #000 60%, transparent); mask-image: radial-gradient(closest-side, #000 60%, transparent); }
 
 .pv-frame { position: relative; border-radius: 22px; overflow: hidden; background: #f4f2f7; outline: none;
   box-shadow: 0 0 0 1px rgba(17, 20, 23, 0.06), 0 30px 70px -30px rgba(17, 20, 23, 0.35); }
@@ -61,11 +65,18 @@
 .pv-track:hover .pv-rail, .pv-track:focus-visible .pv-rail { height: 6px; }
 .pv-track:focus-visible .pv-rail { box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.6); }
 .pv-buf, .pv-fill { position: absolute; inset: 0; transform-origin: 0 50%; transform: scaleX(0); }
+.pv-fill { transform: scaleX(var(--p, 0)); }
 .pv-buf { background: rgba(255, 255, 255, 0.3); }
 .pv-fill { background: linear-gradient(90deg, #a78bfa, #f472b6); }
+/* The scrubber head: rides the end of the progress; grows on hover and while dragging. */
+.pv-head { position: absolute; top: 50%; left: calc(var(--p, 0) * 100%); width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 50%;
+  background: #fff; pointer-events: none; box-shadow: 0 0 0 3px rgba(244, 114, 182, 0.35), 0 2px 6px rgba(0, 0, 0, 0.35);
+  transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.2s; }
+.pv-track:hover .pv-head, .pv-track:focus-visible .pv-head { transform: scale(1.25); }
+.pv-track.is-scrubbing .pv-head { transform: scale(1.45); box-shadow: 0 0 0 5px rgba(244, 114, 182, 0.4), 0 2px 8px rgba(0, 0, 0, 0.4); }
 .pv-tip { position: absolute; bottom: 34px; transform: translateX(-50%); padding: 3px 7px; border-radius: 7px; pointer-events: none;
   background: rgba(17, 20, 23, 0.85); font: 500 11.5px var(--mono); white-space: nowrap; }
 
 @media (prefers-reduced-motion: reduce) {
-  .pv-play-ic, .pv-bar, .pv-rail, .pv-btn { transition: none; }
+  .pv-play-ic, .pv-bar, .pv-rail, .pv-btn, .pv-head { transition: none; }
 }

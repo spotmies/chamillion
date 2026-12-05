@@ -4,9 +4,11 @@
 // Two cuts: wide (16:9) on desktops, tall (9:16) on phones. CSS shows the right one from the first paint; the component
 // follows the same media query to know which <video> it drives. Nothing downloads until someone presses play.
 //
-// Ambient glow: a tiny canvas behind the player gets every decoded frame of the video (requestVideoFrameCallback, so it
-// changes on exactly the frames the picture does), and CSS blurs and enlarges it so the film's colours spill around
-// the card. Before playback it shows the poster.
+// Ambient glow: a canvas behind the player, larger than it on every side, gets every decoded frame of the video
+// (requestVideoFrameCallback, so it changes on exactly the frames the picture does). The frame is drawn where the
+// player sits with a real Gaussian blur inside the canvas, and the margins are wider than the blur's reach (3σ), so the
+// light fades to nothing well before the canvas edge: no hard edges, however it is clipped. Browsers without canvas
+// filters get the old CSS blur, softened by a radial mask. Before playback it shows the poster.
 //
 // Controls, one row: play/pause, mute, time (current / total), the scrubber (buffered range, hover time, drag to seek),
 // fullscreen. They
@@ -24,6 +26,24 @@ type Cut = keyof typeof CUTS;
 const PHONE = '(max-width: 640px)';
 const IDLE_MS = 2200;
 const FALLBACK_DURATION = 60;
+
+// Glow geometry, per cut: margins around the player (as a share of its width / height) and the canvas width in pixels.
+// The player is GLOW_W / (1 + 2·padX) pixels wide inside it; σ is a share of that, kept under a third of the margin.
+const GLOW = { wide: { padX: 0.3, padY: 0.5 }, tall: { padX: 0.3, padY: 0.2 } } as const;
+const GLOW_W = 320;
+const SIGMA = 0.09;
+
+let canvasFilter: boolean | undefined;
+const supportsCanvasFilter = () => {
+  if (canvasFilter !== undefined) return canvasFilter;
+  try {
+    const c = document.createElement('canvas'); c.width = c.height = 20;
+    const x = c.getContext('2d')!;
+    x.filter = 'blur(4px)'; x.fillStyle = '#000'; x.fillRect(8, 8, 4, 4);
+    canvasFilter = x.getImageData(2, 10, 1, 1).data[3] > 0; // a blur reaches pixels outside the square
+  } catch { canvasFilter = false; }
+  return canvasFilter;
+};
 
 const fmt = (s: number) => {
   const t = Math.max(0, Math.floor(s || 0));
@@ -61,7 +81,6 @@ export function ProductVideo() {
   const videos = useRef<Record<Cut, VideoWithFrames | null>>({ wide: null, tall: null });
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
-  const fillRef = useRef<HTMLDivElement>(null);
   const bufRef = useRef<HTMLDivElement>(null);
   const timeRef = useRef<HTMLSpanElement>(null);
   const scrubbing = useRef(false);
@@ -84,17 +103,36 @@ export function ProductVideo() {
   }, [cut]);
 
   // --- Ambient glow ---------------------------------------------------------------------------------------------
+  const glowCss = useRef(false);
   const paint = useCallback((src: CanvasImageSource) => {
     const c = canvasRef.current; const ctx = c?.getContext('2d');
     if (!c || !ctx) return;
-    try { ctx.drawImage(src, 0, 0, c.width, c.height); } catch { /* frame not ready yet */ }
-  }, []);
+    const { padX, padY } = GLOW[cut];
+    const pw = c.width / (1 + 2 * padX), ph = c.height / (1 + 2 * padY);
+    const x = pw * padX, y = ph * padY;
+    ctx.clearRect(0, 0, c.width, c.height);
+    try {
+      if (glowCss.current) { ctx.drawImage(src, x, y, pw, ph); return; }
+      const sigma = pw * SIGMA;
+      ctx.globalAlpha = 1;
+      ctx.filter = `blur(${sigma.toFixed(1)}px) saturate(3.2)`; // the wide wash
+      ctx.drawImage(src, x, y, pw, ph);
+      ctx.globalAlpha = 0.7;
+      ctx.filter = `blur(${(sigma / 2).toFixed(1)}px) saturate(3.2)`; // a tighter, brighter halo close to the card
+      ctx.drawImage(src, x, y, pw, ph);
+      ctx.globalAlpha = 1; ctx.filter = 'none';
+    } catch { /* frame not ready yet */ }
+  }, [cut]);
 
   // Poster first, so the glow is there before anyone presses play.
   useEffect(() => {
     const c = canvasRef.current; if (!c) return;
-    const { w, h } = CUTS[cut];
-    c.width = 48; c.height = Math.round(48 * (h / w));
+    glowCss.current = !supportsCanvasFilter();
+    c.classList.toggle('pv-glow-css', glowCss.current);
+    const { w, h } = CUTS[cut]; const { padX, padY } = GLOW[cut];
+    c.style.setProperty('--px', `${padX * 100}%`); c.style.setProperty('--py', `${padY * 100}%`);
+    c.width = GLOW_W;
+    c.height = Math.round(GLOW_W * ((h * (1 + 2 * padY)) / (w * (1 + 2 * padX))));
     const img = new Image();
     img.onload = () => { if (!videos.current[cut] || videos.current[cut]!.readyState < 2) paint(img); };
     img.src = CUTS[cut].poster;
@@ -108,7 +146,7 @@ export function ProductVideo() {
       paint(v);
       if (!scrubbing.current) {
         const p = v.currentTime / duration();
-        if (fillRef.current) fillRef.current.style.transform = `scaleX(${Math.min(1, p)})`;
+        trackRef.current?.style.setProperty('--p', String(Math.min(1, p)));
         if (timeRef.current) timeRef.current.textContent = `${fmt(v.currentTime)} / ${fmt(duration())}`;
       }
     };
@@ -165,20 +203,20 @@ export function ProductVideo() {
   };
   const scrubAt = (clientX: number) => {
     const f = frac(clientX);
-    if (fillRef.current) fillRef.current.style.transform = `scaleX(${f})`;
+    trackRef.current?.style.setProperty('--p', String(f));
     if (timeRef.current) timeRef.current.textContent = `${fmt(f * duration())} / ${fmt(duration())}`;
     seekTo(f * duration());
   };
   const onTrackDown = (e: React.PointerEvent) => {
     e.currentTarget.setPointerCapture(e.pointerId);
-    scrubbing.current = true; setStarted(true); scrubAt(e.clientX);
+    scrubbing.current = true; trackRef.current?.classList.add('is-scrubbing'); setStarted(true); scrubAt(e.clientX);
   };
   const onTrackMove = (e: React.PointerEvent) => {
     const r = trackRef.current!.getBoundingClientRect();
     setHover({ x: Math.max(0, Math.min(r.width, e.clientX - r.left)), t: frac(e.clientX) * duration() });
     if (scrubbing.current) scrubAt(e.clientX);
   };
-  const onTrackUp = () => { scrubbing.current = false; };
+  const onTrackUp = () => { scrubbing.current = false; trackRef.current?.classList.remove('is-scrubbing'); };
 
   // --- Show / hide the controls -----------------------------------------------------------------------------------
   const wake = useCallback(() => {
@@ -267,8 +305,9 @@ export function ProductVideo() {
             >
               <div className="pv-rail">
                 <div ref={bufRef} className="pv-buf" />
-                <div ref={fillRef} className="pv-fill" />
+                <div className="pv-fill" />
               </div>
+              <span className="pv-head" aria-hidden="true" />
               {hover && <span className="pv-tip" style={{ left: hover.x }}>{fmt(hover.t)}</span>}
             </div>
             <button type="button" className="pv-btn" onClick={toggleFull} aria-label={full ? 'Exit full screen' : 'Full screen'}>
