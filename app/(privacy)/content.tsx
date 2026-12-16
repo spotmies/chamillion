@@ -86,6 +86,12 @@ export function PrivacyContent() {
             </li>
             {"\n      "}
             <li>
+              <a href={"#google"}>
+                {"Google user data"}
+              </a>
+            </li>
+            {"\n      "}
+            <li>
               <a href={"#share"}>
                 {"Who we share it with"}
               </a>
@@ -161,7 +167,7 @@ export function PrivacyContent() {
           </h1>
           {"\n      "}
           <p className={"lg-meta"}>
-            {"Last updated 20 November 2026"}
+            {"Last updated 16 December 2026"}
           </p>
           {"\n      "}
           <p className={"lg-lead"}>
@@ -320,8 +326,120 @@ export function PrivacyContent() {
             {"We don't sell personal data, and we don't use your customers' data for our own marketing."}
           </p>
           {"\n\n      "}
+          <h2 id={"google"}>
+            {"5. Google user data and Google API Services"}
+          </h2>
+          {"\n      "}
+          <p>
+            {"If you connect a Google account to Chamillion (today, to sync meetings with Google Calendar), we receive limited data from Google through Google APIs. This section explains how we handle that data. Where it differs from the rest of this policy, this section applies."}
+          </p>
+          {"\n      "}
+          <table>
+            {"\n        "}
+            <thead>
+              <tr>
+                <th>
+                  {"What we access"}
+                </th>
+                <th>
+                  {"Why"}
+                </th>
+              </tr>
+            </thead>
+            {"\n        "}
+            <tbody>
+              {"\n          "}
+              <tr>
+                <td>
+                  {"Your Google account email address (the openid and email scopes)"}
+                </td>
+                <td>
+                  {"To show which Google account is connected to your workspace"}
+                </td>
+              </tr>
+              {"\n          "}
+              <tr>
+                <td>
+                  {"Google Calendar events (the calendar.events scope)"}
+                </td>
+                <td>
+                  {"To create, update and delete events on your primary calendar when you book, reschedule or cancel a meeting in Chamillion. We only manage the events Chamillion creates. We don't read, copy or store your other calendar events."}
+                </td>
+              </tr>
+              {"\n          "}
+              <tr>
+                <td>
+                  {"Google access and refresh tokens"}
+                </td>
+                <td>
+                  {"To make the calendar changes above. They are stored encrypted, and deleted when you disconnect Google Calendar."}
+                </td>
+              </tr>
+              {"\n        "}
+            </tbody>
+            {"\n      "}
+          </table>
+          {"\n      "}
+          <p>
+            <b>
+              {"How we use it."}
+            </b>
+            {" We use Google user data only to provide or improve the user-facing features of Chamillion that you choose to use, such as keeping your Chamillion meetings in sync with your Google Calendar."}
+          </p>
+          {"\n      "}
+          <p>
+            <b>
+              {"What we never do with it."}
+            </b>
+            {" Chamillion does not:"}
+          </p>
+          {"\n      "}
+          <ul>
+            {"\n        "}
+            <li>
+              {"use Google user data for advertising, including retargeting or personalised or interest-based ads, or for marketing;"}
+            </li>
+            {"\n        "}
+            <li>
+              {"sell Google user data;"}
+            </li>
+            {"\n        "}
+            <li>
+              {"use Google user data for user profiling, or to determine creditworthiness or for lending purposes;"}
+            </li>
+            {"\n        "}
+            <li>
+              {"use Google user data to develop, improve or train generalised AI or machine-learning models;"}
+            </li>
+            {"\n        "}
+            <li>
+              {"transfer Google user data to third parties, including third-party AI providers, except as necessary to provide or improve the user-facing feature you use, for security purposes, to comply with applicable law, or as part of a merger, acquisition or sale of assets in which the recipient is bound by these same Limited Use commitments;"}
+            </li>
+            {"\n        "}
+            <li>
+              {"allow people to read Google user data, unless you give us permission for specific data, it is needed for security purposes (such as investigating abuse), it is needed to comply with applicable law, or the data is aggregated and anonymised for internal operations."}
+            </li>
+            {"\n      "}
+          </ul>
+          {"\n      "}
+          <p>
+            {"Chamillion's use and transfer to any other app of information received from Google APIs will adhere to the "}
+            <a href={"https://developers.google.com/terms/api-services-user-data-policy"}>
+              {"Google API Services User Data Policy"}
+            </a>
+            {", including the Limited Use requirements."}
+          </p>
+          {"\n      "}
+          <p>
+            {"You can disconnect Google Calendar at any time in Chamillion's settings, or remove Chamillion's access from your "}
+            <a href={"https://myaccount.google.com/permissions"}>
+              {"Google Account permissions"}
+            </a>
+            {". When you disconnect, we delete the stored Google tokens and connected account details."}
+          </p>
+          {"\n\n      "}
           <h2 id={"share"}>
-            {"5. Who we share it with"}
+            {"6. Who we share it with"}
           </h2>
           {"\n      "}
           <p>
@@ -404,17 +522,25 @@ export function PrivacyContent() {
           <p>
             {"We may also disclose data when the law requires it, to protect people's safety or rights, or as part of a merger or sale of the business, in which case this policy continues to apply."}
           </p>
+          {"\n      "}
+          <p>
+            {"Google user data received through Google APIs is excluded from the sharing described above. We share it only as section 5 allows, and never with AI providers for training."}
+          </p>
           {"\n\n      "}
           <h2 id={"ai"}>
-            {"6. AI features"}
+            {"7. AI features"}
           </h2>
           {"\n      "}
           <p>
             {"When you use the Assistant or the Inbox lead assistant, the text, conversation history and files needed for that request are sent to the AI provider you use. We send only what the request needs. If you connect your own AI provider key, that provider's own terms and privacy policy also apply."}
           </p>
+          {"\n      "}
+          <p>
+            {"Google user data received through Google APIs (see section 5) is not sent to third-party AI providers such as Anthropic or other external AI models, unless it is strictly needed for a feature you start and is allowed under Google's Limited Use requirements. It is never used to train AI models."}
+          </p>
           {"\n\n      "}
           <h2 id={"email"}>
-            {"7. Email campaigns"}
+            {"8. Email campaigns"}
           </h2>
           {"\n      "}
           <p>
@@ -422,7 +548,7 @@ export function PrivacyContent() {
           </p>
           {"\n\n      "}
           <h2 id={"cookies"}>
-            {"8. Cookies and local storage"}
+            {"9. Cookies and local storage"}
           </h2>
           {"\n      "}
           <p>
@@ -430,7 +556,7 @@ export function PrivacyContent() {
           </p>
           {"\n\n      "}
           <h2 id={"keep"}>
-            {"9. How long we keep it"}
+            {"10. How long we keep it"}
           </h2>
           {"\n      "}
           <ul>
@@ -450,7 +576,7 @@ export function PrivacyContent() {
           </ul>
           {"\n\n      "}
           <h2 id={"security"}>
-            {"10. Security"}
+            {"11. Security"}
           </h2>
           {"\n      "}
           <p>
@@ -458,7 +584,7 @@ export function PrivacyContent() {
           </p>
           {"\n\n      "}
           <h2 id={"rights"}>
-            {"11. Your rights"}
+            {"12. Your rights"}
           </h2>
           {"\n      "}
           <p>
@@ -466,11 +592,15 @@ export function PrivacyContent() {
             <a href={"mailto:connect@sendon.si"}>
               {"connect@sendon.si"}
             </a>
+            {" or "}
+            <a href={"mailto:official.chamillion@gmail.com"}>
+              {"official.chamillion@gmail.com"}
+            </a>
             {". We'll reply within 30 days. If you're not satisfied, you may complain to the Data Protection Board of India."}
           </p>
           {"\n\n      "}
           <h2 id={"transfers"}>
-            {"12. Where it's processed"}
+            {"13. Where it's processed"}
           </h2>
           {"\n      "}
           <p>
@@ -478,7 +608,7 @@ export function PrivacyContent() {
           </p>
           {"\n\n      "}
           <h2 id={"children"}>
-            {"13. Children"}
+            {"14. Children"}
           </h2>
           {"\n      "}
           <p>
@@ -486,7 +616,7 @@ export function PrivacyContent() {
           </p>
           {"\n\n      "}
           <h2 id={"changes"}>
-            {"14. Changes to this policy"}
+            {"15. Changes to this policy"}
           </h2>
           {"\n      "}
           <p>
@@ -494,13 +624,17 @@ export function PrivacyContent() {
           </p>
           {"\n\n      "}
           <h2 id={"contact"}>
-            {"15. Contact and grievances"}
+            {"16. Contact and grievances"}
           </h2>
           {"\n      "}
           <p>
             {"Grievance Officer, Spotmies LLP · "}
             <a href={"mailto:connect@sendon.si"}>
               {"connect@sendon.si"}
+            </a>
+            {" · "}
+            <a href={"mailto:official.chamillion@gmail.com"}>
+              {"official.chamillion@gmail.com"}
             </a>
             {" · "}
             <a href={"tel:+917207333883"}>
