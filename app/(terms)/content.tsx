@@ -349,7 +349,7 @@ export function TermsContent() {
             </li>
             {"\n        "}
             <li>
-              {"Data we receive from your Google account through Google APIs isn't sent to third-party AI providers unless a feature you start strictly needs it and Google's Limited Use requirements allow it, and it is never used to train AI models."}
+              {"Data we receive from your Google account through Google APIs isn't sent to third-party AI providers unless you explicitly start a feature that requires it and Google's Limited Use requirements allow it, and it is never used to train, fine-tune or improve AI models."}
             </li>
             {"\n      "}
           </ul>
@@ -361,7 +361,7 @@ export function TermsContent() {
           <ul>
             {"\n        "}
             <li>
-              {"Connecting a Google account is optional. If you connect Google Calendar, you allow Chamillion to create, update and delete events on your primary calendar for the meetings you book, reschedule or cancel in Chamillion, and to see the email address of the connected account."}
+              {"Connecting a Google account is optional. If you connect Google Calendar, you allow Chamillion to create, update and delete events on your primary calendar for the meetings you book, reschedule or cancel in Chamillion. If you connect a Gmail account, you allow Chamillion to send the email campaigns and follow-ups you create from that address, and to check its inbox for replies and bounce notices about those emails. Either way, Chamillion can also see the connected account's email address."}
             </li>
             {"\n        "}
             <li>
@@ -385,7 +385,7 @@ export function TermsContent() {
               <a href={"https://myaccount.google.com/permissions"}>
                 {"Google Account permissions"}
               </a>
-              {". Meetings stay in Chamillion but stop syncing to Google Calendar."}
+              {". Meetings stay in Chamillion but stop syncing to Google Calendar, and campaigns can no longer send from that Gmail address."}
             </li>
             {"\n      "}
           </ul>

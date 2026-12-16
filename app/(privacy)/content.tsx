@@ -261,6 +261,15 @@ export function PrivacyContent() {
               {"\n          "}
               <tr>
                 <td>
+                  {"Connected Google accounts"}
+                </td>
+                <td>
+                  {"Your Google account email, encrypted Google tokens, and the Google Calendar and Gmail details described in section 5"}
+                </td>
+              </tr>
+              {"\n          "}
+              <tr>
+                <td>
                   {"Billing"}
                 </td>
                 <td>
@@ -331,7 +340,7 @@ export function PrivacyContent() {
           </h2>
           {"\n      "}
           <p>
-            {"If you connect a Google account to Chamillion (today, to sync meetings with Google Calendar), we receive limited data from Google through Google APIs. This section explains how we handle that data. Where it differs from the rest of this policy, this section applies."}
+            {"If you connect a Google account to Chamillion (to sync meetings with Google Calendar, or to send email campaigns from your Gmail address), we receive limited data from Google through Google APIs. This section explains how we handle that data. Where it differs from the rest of this policy, this section applies."}
           </p>
           {"\n      "}
           <table>
@@ -354,7 +363,7 @@ export function PrivacyContent() {
                   {"Your Google account email address (the openid and email scopes)"}
                 </td>
                 <td>
-                  {"To show which Google account is connected to your workspace"}
+                  {"To identify your account and show which Google account is connected to your workspace"}
                 </td>
               </tr>
               {"\n          "}
@@ -369,10 +378,19 @@ export function PrivacyContent() {
               {"\n          "}
               <tr>
                 <td>
+                  {"Gmail (the https://mail.google.com/ scope)"}
+                </td>
+                <td>
+                  {"To send the email campaigns and follow-ups you create in Chamillion from your connected Gmail address, and to check your inbox for replies and bounce notices about those emails, so that follow-ups stop for people who replied and bounced addresses aren't emailed again. For this check we read message headers (sender, subject, date and which email a message replies to), and open the full message only when it looks like a bounce notice. We keep only whether a recipient replied and, for a bounce, the bounced address and the reason. We don't store the content of your emails, and we never mark messages as read, move or delete them."}
+                </td>
+              </tr>
+              {"\n          "}
+              <tr>
+                <td>
                   {"Google access and refresh tokens"}
                 </td>
                 <td>
-                  {"To make the calendar changes above. They are stored encrypted, and deleted when you disconnect Google Calendar."}
+                  {"To keep your Google Calendar and Gmail connections working. They are stored encrypted, and deleted when you disconnect Google or revoke access."}
                 </td>
               </tr>
               {"\n        "}
@@ -384,7 +402,7 @@ export function PrivacyContent() {
             <b>
               {"How we use it."}
             </b>
-            {" We use Google user data only to provide or improve the user-facing features of Chamillion that you choose to use, such as keeping your Chamillion meetings in sync with your Google Calendar."}
+            {" We use Google user data only to provide or improve the user-facing features of Chamillion that you choose to use, such as keeping your Chamillion meetings in sync with your Google Calendar and sending the email campaigns you create from your Gmail address."}
           </p>
           {"\n      "}
           <p>
@@ -431,7 +449,7 @@ export function PrivacyContent() {
           </p>
           {"\n      "}
           <p>
-            {"You can disconnect Google Calendar at any time in Chamillion's settings, or remove Chamillion's access from your "}
+            {"You can disconnect Google Calendar or a Gmail account at any time in Chamillion's settings, or remove Chamillion's access from your "}
             <a href={"https://myaccount.google.com/permissions"}>
               {"Google Account permissions"}
             </a>
@@ -524,7 +542,11 @@ export function PrivacyContent() {
           </p>
           {"\n      "}
           <p>
-            {"Google user data received through Google APIs is excluded from the sharing described above. We share it only as section 5 allows, and never with AI providers for training."}
+            {"Google user data received through Google APIs is excluded from general sharing outside section 5. We share or transfer Google user data only as section 5 and the "}
+            <a href={"https://developers.google.com/terms/api-services-user-data-policy"}>
+              {"Google API Services User Data Policy"}
+            </a>
+            {" (including Limited Use) allow, and never with AI providers for training."}
           </p>
           {"\n\n      "}
           <h2 id={"ai"}>
@@ -536,7 +558,7 @@ export function PrivacyContent() {
           </p>
           {"\n      "}
           <p>
-            {"Google user data received through Google APIs (see section 5) is not sent to third-party AI providers such as Anthropic or other external AI models, unless it is strictly needed for a feature you start and is allowed under Google's Limited Use requirements. It is never used to train AI models."}
+            {"Google user data received through Google APIs (see section 5) is not sent to third-party AI providers (such as Anthropic, Google or other external AI models) unless you explicitly start a feature that requires it and the transfer complies with Google's Limited Use requirements. Google user data is never used to train, fine-tune or improve generalised AI or machine-learning models."}
           </p>
           {"\n\n      "}
           <h2 id={"email"}>
@@ -544,7 +566,7 @@ export function PrivacyContent() {
           </h2>
           {"\n      "}
           <p>
-            {"For email campaigns we process recipients' email addresses and delivery events (delivered, bounced, complained, unsubscribed). Email is sent through Amazon Web Services (Amazon SES), acting as our processor. We retain unsubscribe and suppression records so we do not email someone who has opted out."}
+            {"For email campaigns we process recipients' email addresses and delivery events (delivered, bounced, complained, unsubscribed). Email is sent through Amazon Web Services (Amazon SES), acting as our processor, or through your own Gmail account if you connect one (see section 5). We retain unsubscribe and suppression records so we do not email someone who has opted out."}
           </p>
           {"\n\n      "}
           <h2 id={"cookies"}>
