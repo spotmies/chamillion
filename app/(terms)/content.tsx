@@ -107,6 +107,12 @@ export function TermsContent() {
             </li>
             {"\n        "}
             <li>
+              <a href={"#google"}>
+                {"Google services"}
+              </a>
+            </li>
+            {"\n      "}
+            <li>
               <a href={"#credits"}>
                 {"Credits and payment"}
               </a>
@@ -165,7 +171,7 @@ export function TermsContent() {
           </h1>
           {"\n      "}
           <p className={"lg-meta"}>
-            {"Last updated 20 November 2026"}
+            {"Last updated 16 December 2026"}
           </p>
           {"\n      "}
           <p className={"lg-lead"}>
@@ -341,11 +347,51 @@ export function TermsContent() {
             <li>
               {"You may connect your own AI provider key; you're then also bound by that provider's terms."}
             </li>
+            {"\n        "}
+            <li>
+              {"Data we receive from your Google account through Google APIs isn't sent to third-party AI providers unless a feature you start strictly needs it and Google's Limited Use requirements allow it, and it is never used to train AI models."}
+            </li>
+            {"\n      "}
+          </ul>
+          {"\n\n      "}
+          <h2 id={"google"}>
+            {"8. Google services"}
+          </h2>
+          {"\n      "}
+          <ul>
+            {"\n        "}
+            <li>
+              {"Connecting a Google account is optional. If you connect Google Calendar, you allow Chamillion to create, update and delete events on your primary calendar for the meetings you book, reschedule or cancel in Chamillion, and to see the email address of the connected account."}
+            </li>
+            {"\n        "}
+            <li>
+              {"We use data from Google only to provide or improve the features you use, as set out in section 5 of our "}
+              <a href={"/privacy#google"}>
+                {"Privacy Policy"}
+              </a>
+              {". Chamillion's use and transfer to any other app of information received from Google APIs will adhere to the "}
+              <a href={"https://developers.google.com/terms/api-services-user-data-policy"}>
+                {"Google API Services User Data Policy"}
+              </a>
+              {", including the Limited Use requirements."}
+            </li>
+            {"\n        "}
+            <li>
+              {"Your use of Google services is also subject to Google's own terms and policies. Google, not Spotmies, provides those services, and we can't control their availability."}
+            </li>
+            {"\n        "}
+            <li>
+              {"You can disconnect Google at any time in Chamillion's settings or from your "}
+              <a href={"https://myaccount.google.com/permissions"}>
+                {"Google Account permissions"}
+              </a>
+              {". Meetings stay in Chamillion but stop syncing to Google Calendar."}
+            </li>
             {"\n      "}
           </ul>
           {"\n\n      "}
           <h2 id={"credits"}>
-            {"8. Credits and payment"}
+            {"9. Credits and payment"}
           </h2>
           {"\n      "}
           <ul>
@@ -377,7 +423,7 @@ export function TermsContent() {
           </ul>
           {"\n\n      "}
           <h2 id={"limits"}>
-            {"9. Plans and limits"}
+            {"10. Plans and limits"}
           </h2>
           {"\n      "}
           <p>
@@ -385,7 +431,7 @@ export function TermsContent() {
           </p>
           {"\n\n      "}
           <h2 id={"ending"}>
-            {"10. Suspension and closing"}
+            {"11. Suspension and closing"}
           </h2>
           {"\n      "}
           <ul>
@@ -409,7 +455,7 @@ export function TermsContent() {
           </ul>
           {"\n\n      "}
           <h2 id={"service"}>
-            {"11. The service"}
+            {"12. The service"}
           </h2>
           {"\n      "}
           <p>
@@ -417,7 +463,7 @@ export function TermsContent() {
           </p>
           {"\n\n      "}
           <h2 id={"liability"}>
-            {"12. Liability"}
+            {"13. Liability"}
           </h2>
           {"\n      "}
           <p>
@@ -429,7 +475,7 @@ export function TermsContent() {
           </p>
           {"\n\n      "}
           <h2 id={"changes"}>
-            {"13. Changes to these terms"}
+            {"14. Changes to these terms"}
           </h2>
           {"\n      "}
           <p>
@@ -437,7 +483,7 @@ export function TermsContent() {
           </p>
           {"\n\n      "}
           <h2 id={"law"}>
-            {"14. Governing law"}
+            {"15. Governing law"}
           </h2>
           {"\n      "}
           <p>
@@ -445,13 +491,17 @@ export function TermsContent() {
           </p>
           {"\n\n      "}
           <h2 id={"contact"}>
-            {"15. Contact"}
+            {"16. Contact"}
           </h2>
           {"\n      "}
           <p>
             {"Spotmies LLP · "}
             <a href={"mailto:connect@sendon.si"}>
               {"connect@sendon.si"}
+            </a>
+            {" · "}
+            <a href={"mailto:official.chamillion@gmail.com"}>
+              {"official.chamillion@gmail.com"}
             </a>
             {" · "}
             <a href={"tel:+917207333883"}>
